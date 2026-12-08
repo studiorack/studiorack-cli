@@ -1,4 +1,4 @@
-import { ConfigInterface, dirApp, dirPlugins, dirProjects } from '@open-audio-stack/core';
+import { ConfigInterface, dirApp, dirPlugins, dirPresets, dirProjects } from '@open-audio-stack/core';
 import path from 'path';
 
 export const CONFIG: ConfigInterface = {
@@ -15,7 +15,7 @@ export const CONFIG_LOCAL: ConfigInterface = {
   ...CONFIG,
   appDir: dirApp(),
   pluginsDir: dirPlugins(),
-  presetsDir: dirPlugins(),
+  presetsDir: dirPresets(),
   projectsDir: dirProjects(),
 };
 
