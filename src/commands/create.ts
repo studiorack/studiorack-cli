@@ -1,6 +1,7 @@
 import { Command } from 'commander';
 import { CliOptions } from '../types/options.js';
-import { ManagerLocal } from '@open-audio-stack/core';
+import inquirer from 'inquirer';
+import { ManagerLocal, PackageVersion } from '@open-audio-stack/core';
 import { output, OutputType } from '../utils.js';
 
 export function create(command: Command, manager: ManagerLocal) {
@@ -13,7 +14,16 @@ export function create(command: Command, manager: ManagerLocal) {
       const message = `Create package`;
       output(OutputType.START, message, options, manager);
       try {
-        const result = await manager.create();
+        // Core only supplies the question metadata (it has no prompt dependency); the CLI drives
+        // the prompts and hands the answers back to core to persist.
+        const pkgAnswers = await inquirer.prompt(manager.createQuestions() as any);
+        const pkgVersionAnswers = await inquirer.prompt(
+          manager.createVersionQuestions(pkgAnswers.org, pkgAnswers.package) as any,
+        );
+        const result = manager.createSave(`${pkgAnswers.org}/${pkgAnswers.package}`, {
+          ...pkgVersionAnswers,
+          version: pkgAnswers.version,
+        } as unknown as PackageVersion);
         // For JSON mode return the object; for textual mode, stringify objects
         const payload =
           options && options.json ? result : typeof result === 'string' ? result : JSON.stringify(result, null, 2);
