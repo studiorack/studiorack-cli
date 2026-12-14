@@ -58,7 +58,7 @@ exports[`Config set 1`] = `
 {
   code: 0,
   err: ,
-  out: Get config appDir
+  out: Get config appsDir
 test2,
 }
 `;
@@ -67,7 +67,7 @@ exports[`Config set 2`] = `
 {
   code: 0,
   err: ,
-  out: Get config appDir
-test,
+  out: Get config appsDir
+test/installed/apps,
 }
 `;

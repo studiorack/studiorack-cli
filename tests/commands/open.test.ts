@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { getArchitecture } from '@open-audio-stack/core';
+import { Architecture, getArchitecture } from '@open-audio-stack/core';
 import { cli } from '../shared';
 
 test('Open command help', async () => {
@@ -7,11 +7,15 @@ test('Open command help', async () => {
 });
 
 test('Open command install and run steinberg/validator', async () => {
-  // steinberg/validator only ships x64 binaries, so which files are "compatible" - and therefore
-  // this snapshot's expected output - genuinely differs by architecture (e.g. Arm64 Macs). Key
-  // the snapshot by the machine's own architecture so each keeps its own correct expectation
-  // instead of one architecture's result clobbering another's on -u.
-  expect(await cli('apps', 'install', 'steinberg/validator')).toMatchSnapshot(`(${getArchitecture()})`);
+  // steinberg/validator only ships x64 binaries, so the result genuinely differs by architecture
+  // (e.g. Arm64 Macs). Not a snapshot per architecture: Vitest fails CI on the one which goes unused.
+  const install = await cli('apps', 'install', 'steinberg/validator');
+  if (getArchitecture() === Architecture.X64) {
+    expect(install).toEqual({ code: 0, err: '', out: 'Install steinberg/validator\nInstalled steinberg/validator' });
+  } else {
+    expect(install.code).toEqual(1);
+    expect(install.out).toContain('No compatible files found for steinberg/validator');
+  }
   // expect(await cli('apps', 'open', 'steinberg/validator', '--', '--help')).toMatchSnapshot();
 });
 
