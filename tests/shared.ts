@@ -48,6 +48,21 @@ export async function cli(...args: string[]): Promise<CliResult> {
   }
 }
 
+// The data rows of a package table, as trimmed cells. Use this for results which come from the live
+// registry: a snapshot of the whole table changes whenever any package is added or renamed.
+export function tableRows(output: string): string[][] {
+  return stripVTControlCharacters(output)
+    .split('\n')
+    .filter(line => line.startsWith('│'))
+    .slice(1)
+    .map(line =>
+      line
+        .split('│')
+        .slice(1, -1)
+        .map(cell => cell.trim()),
+    );
+}
+
 export function cleanOutput(output: string): string {
   if (getSystem() === SystemType.Win) {
     output = output.replace(/\\/g, '/');
