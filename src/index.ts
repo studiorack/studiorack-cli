@@ -58,18 +58,11 @@ for (const type of types) {
   uninstall(command, manager);
 }
 
-import fs from 'fs';
-import path from 'path';
+import { createRequire } from 'module';
 
-let version = '0.0.0';
-try {
-  const pkgPath = path.resolve(process.cwd(), 'package.json');
-  const pkgRaw = fs.readFileSync(pkgPath, 'utf8');
-  const pkg = JSON.parse(pkgRaw);
-  if (pkg && pkg.version) version = pkg.version;
-} catch (e) {
-  console.error(e);
-  // ignore and fallback to default
-}
+// Read the CLI's own manifest (one directory above both src/ and build/), not whatever
+// package.json happens to be in the current working directory.
+const require = createRequire(import.meta.url);
+const { version } = require('../package.json') as { version: string };
 
 program.version(version).parse(process.argv);
