@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { cli } from '../shared';
+import { cli, tableRows } from '../shared';
 import { License, RegistryType } from '@open-audio-stack/core';
 
 test('Filter packages', async () => {
@@ -9,5 +9,10 @@ test('Filter packages', async () => {
   await cli(RegistryType.Plugins, 'install', 'surge-synthesizer/surge');
   expect(await cli(RegistryType.Plugins, 'filter', 'name', 'Surge XT')).toMatchSnapshot();
   expect(await cli(RegistryType.Plugins, 'filter', 'name', 'Surge XU')).toMatchSnapshot();
-  expect(await cli(RegistryType.Plugins, 'filter', 'license', License.CreativeCommonsZerov1Universal)).toMatchSnapshot();
+  const results = await cli(RegistryType.Plugins, 'filter', 'license', License.CreativeCommonsZerov1Universal);
+  expect(results.code).toEqual(0);
+  const rows = tableRows(results.out);
+  expect(rows.length).toBeGreaterThan(0);
+  // The license column is truncated to 10 characters.
+  expect(rows.every(row => row[5] === License.CreativeCommonsZerov1Universal)).toBe(true);
 });

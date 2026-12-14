@@ -10,9 +10,11 @@ test('Config get', async () => {
   expect(await cli('config', 'get', 'version')).toMatchSnapshot();
 });
 
+// In test mode the CLI passes CONFIG_LOCAL_TEST to core, and those values take priority over saved
+// ones, so this has to change a key which that config does not set.
 test('Config set', async () => {
-  await cli('config', 'set', 'appDir', 'test2');
-  expect(await cli('config', 'get', 'appDir')).toMatchSnapshot();
-  await cli('config', 'set', 'appDir', 'test');
-  expect(await cli('config', 'get', 'appDir')).toMatchSnapshot();
+  await cli('config', 'set', 'appsDir', 'test2');
+  expect(await cli('config', 'get', 'appsDir')).toMatchSnapshot();
+  await cli('config', 'set', 'appsDir', 'test/installed/apps');
+  expect(await cli('config', 'get', 'appsDir')).toMatchSnapshot();
 });
