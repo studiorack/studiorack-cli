@@ -14,24 +14,6 @@ Options:
 }
 `;
 
-exports[`Open command install and run steinberg/validator > (arm64) 1`] = `
-{
-  code: 1,
-  err: ,
-  out: Install steinberg/validator
-No compatible files found for steinberg/validator,
-}
-`;
-
-exports[`Open command install and run steinberg/validator > (x64) 1`] = `
-{
-  code: 0,
-  err: ,
-  out: Install steinberg/validator
-Installed steinberg/validator,
-}
-`;
-
 exports[`Open command with non-existent package 1`] = `
 {
   code: 1,
