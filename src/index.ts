@@ -3,6 +3,7 @@
 import { isTests, ManagerLocal, RegistryType } from '@open-audio-stack/core';
 import { Command } from 'commander';
 import { sync } from './commands/sync.js';
+import { clone } from './commands/clone.js';
 import { configCmd } from './commands/config.js';
 import { create } from './commands/create.js';
 import { filter } from './commands/filter.js';
@@ -45,6 +46,7 @@ for (const type of types) {
     manager.scan();
     if (showSyncSpinner) output(OutputType.SUCCESS, `Synced ${type}`);
   }
+  clone(command, manager);
   create(command, manager);
   filter(command, manager);
   get(command, manager);

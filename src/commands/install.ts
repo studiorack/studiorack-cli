@@ -1,24 +1,39 @@
 import { Command } from 'commander';
 import { CliOptions } from '../types/options.js';
-import { inputGetParts, ManagerLocal } from '@open-audio-stack/core';
+import { inputGetParts, ManagerLocal, RegistryType } from '@open-audio-stack/core';
+import { DEPENDENCY_TYPES, projectFile } from '../dependencies.js';
 import { output, OutputType } from '../utils.js';
 
 export function install(command: Command, manager: ManagerLocal) {
+  const isProjects = manager.type === RegistryType.Projects;
   command
-    .command('install <input>')
+    .command(isProjects ? 'install <input> [path]' : 'install <input>')
     .option('-j, --json', 'Output results as json')
     .option('-l, --log', 'Enable logging')
-    .description('Install a package locally by slug/version')
-    .action(async (input: string, options: CliOptions) => {
+    .description(
+      isProjects
+        ? 'Install a package locally by slug/version. With [path]: install a plugin dependency of that project file. Use "plugins" or "presets" as <input> for all of its dependencies'
+        : 'Install a package locally by slug/version',
+    )
+    .action(async (input: string, ...args: unknown[]) => {
+      const projectPath = isProjects ? (args[0] as string | undefined) : undefined;
+      const options = args[isProjects ? 1 : 0] as CliOptions;
+      const isAll = isProjects && DEPENDENCY_TYPES.includes(input);
       const [slug, version] = inputGetParts(input);
-      const message = `Install ${slug}${version ? `@${version}` : ''}`;
-      output(OutputType.START, message, options, manager);
+      const name = isAll ? `project ${input}` : `${slug}${version ? `@${version}` : ''}`;
+      output(OutputType.START, `Install ${name}`, options, manager);
       try {
-        await manager.install(slug, version);
+        if (isAll) {
+          await manager.installDependencies(projectFile(projectPath), input as RegistryType);
+        } else if (projectPath) {
+          await manager.installDependency(slug, version, projectFile(projectPath));
+        } else {
+          await manager.install(slug, version);
+        }
         const payload =
           options && options.json
-            ? { slug, version: version || null, installed: true }
-            : `Installed ${slug}${version ? `@${version}` : ''}`;
+            ? { slug: isAll ? input : slug, version: version || null, installed: true }
+            : `Installed ${name}`;
         output(OutputType.SUCCESS, payload, options, manager);
       } catch (err: any) {
         output(OutputType.ERROR, err, options, manager);
