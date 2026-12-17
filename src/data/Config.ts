@@ -22,7 +22,11 @@ export const CONFIG_LOCAL: ConfigInterface = {
 export const CONFIG_LOCAL_TEST: ConfigInterface = {
   ...CONFIG,
   appDir: 'test',
+  // Every folder must be set here: an unset one falls back to the real one on this machine, and
+  // scanning all of /Applications takes long enough on a CI runner to time out tests.
+  appsDir: path.join('test', 'installed', 'apps'),
   pluginsDir: path.join('test', 'installed', 'plugins'),
   presetsDir: path.join('test', 'installed', 'presets'),
   projectsDir: path.join('test', 'installed', 'projects'),
+  templatesDir: path.join('test', 'installed', 'templates'),
 };

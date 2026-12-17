@@ -47,6 +47,19 @@ Install a package:
     studiorack <registryType> install <slug>@<version>
     studiorack plugins install surge-synthesizer/surge
 
+Add a plugin to a project file, or install and uninstall everything it lists. The path is a project's `index.json` or the folder containing it:
+
+    studiorack projects install <slug>@<version> <path>
+    studiorack projects install surge-synthesizer/surge@1.3.1 .
+    studiorack projects install plugins <path>
+    studiorack projects uninstall <slug> <path>
+    studiorack projects uninstall plugins <path>
+
+Start a new package from a GitHub template repository:
+
+    studiorack <registryType> clone <slug> <template>
+    studiorack plugins clone my-org/my-plugin studiorack/studiorack-template-juce
+
 Install and open an app:
 
     studiorack apps install steinberg/validator

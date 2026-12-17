@@ -53,21 +53,3 @@ exports[`Config get 6`] = `
 1.0.0,
 }
 `;
-
-exports[`Config set 1`] = `
-{
-  code: 0,
-  err: ,
-  out: Get config appsDir
-test2,
-}
-`;
-
-exports[`Config set 2`] = `
-{
-  code: 0,
-  err: ,
-  out: Get config appsDir
-test/installed/apps,
-}
-`;

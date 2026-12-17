@@ -29,6 +29,8 @@ Options:
   -h, --help                           display help for command
 
 Commands:
+  clone [options] <slug> <template>    Create a new package from a GitHub
+                                       template repository (owner/repo)
   create [options]                     Create a new package locally
   filter [options] <field> <value>     Filter the by field and matching value
   get [options] <input>                Get package metadata from registry
@@ -56,6 +58,8 @@ Options:
   -h, --help                           display help for command
 
 Commands:
+  clone [options] <slug> <template>    Create a new package from a GitHub
+                                       template repository (owner/repo)
   create [options]                     Create a new package locally
   filter [options] <field> <value>     Filter the by field and matching value
   get [options] <input>                Get package metadata from registry
@@ -83,19 +87,27 @@ Options:
   -h, --help                           display help for command
 
 Commands:
+  clone [options] <slug> <template>    Create a new package from a GitHub
+                                       template repository (owner/repo)
   create [options]                     Create a new package locally
   filter [options] <field> <value>     Filter the by field and matching value
   get [options] <input>                Get package metadata from registry
-  install [options] <input>            Install a package locally by
-                                       slug/version
+  install [options] <input> [path]     Install a package locally by
+                                       slug/version. With [path]: install a
+                                       plugin dependency of that project file.
+                                       Use "plugins" or "presets" as <input>
+                                       for all of its dependencies
   list [options]                       List packages
   open [options] <input> [options...]  Open a package by slug/version
   reset [options]                      Reset the synced package cache
   scan [options]                       Scan local packages into cache
   search [options] <query>             Search using a lazy matching query
   sync [options]                       Sync remote packages into cache
-  uninstall [options] <input>          Uninstall a package locally by
-                                       slug/version
+  uninstall [options] <input> [path]   Uninstall a package locally by
+                                       slug/version. With [path]: uninstall a
+                                       plugin dependency of that project file.
+                                       Use "plugins" or "presets" as <input>
+                                       for all of its dependencies
   help [command]                       display help for command,
   out: ,
 }
